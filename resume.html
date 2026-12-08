@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Education, experience, service, and skills for Anna Vanderwalker.">
+    <meta name="author" content="Anna Vanderwalker">
+    <meta name="theme-color" content="#193b32">
+    <title>Anna's Resume — Anna Vanderwalker</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400,600,700,800" rel="stylesheet" type="text/css">
+    <link href="css/styles.css" rel="stylesheet">
+    <style>
+        :root { --resume-green: #2f7559; --resume-ink: #193b32; --resume-muted: #65756a; --resume-line: #dce4da; }
+        html { scroll-behavior: smooth; }
+        body { color: #4f8569; background-color: #f4f6f1; }
+        .resume-masthead { min-height: 25rem; background: #2f7559 !important; }
+        .resume-masthead .page-heading { text-align: left; }
+        .resume-masthead .page-heading h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+        .resume-masthead .page-heading .subheading { font-size: 1.15rem; font-weight: 400; }
+        .resume-heading-details { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+        .resume-masthead .page-heading .subheading { margin: 0; }
+        .resume-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 0; }
+        .resume-actions .btn { border-radius: 999px; padding: .7rem 1.1rem; }
+        .resume-actions .btn-outline-light { color: #fff; border-color: rgba(255,255,255,.75); }
+        .resume-content { padding-top: 2rem; padding-bottom: 4rem; }
+        .resume-layout { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 2rem; align-items: start; }
+        .resume-section { margin: 0 0 2.2rem; scroll-margin-top: 1.5rem; }
+        .resume-section h2 { margin: 0 0 1.1rem; color: var(--resume-ink); font-size: 1.7rem; }
+        .resume-section h2::after { display: block; width: 3rem; height: 3px; margin-top: .55rem; background: var(--resume-green); content: ""; }
+        .resume-entry { margin: 0 0 1.15rem; padding: 0 0 1.1rem; border-bottom: 1px solid var(--resume-line); }
+        .resume-entry:last-child { padding-bottom: 0; border-bottom: 0; }
+        .resume-entry h3 { margin: 0 0 .25rem; color: #233a30; font-size: 1.08rem; }
+        .resume-meta { margin: 0 0 .55rem; color: var(--resume-muted); font: 600 .84rem/1.5 "Open Sans", sans-serif; }
+        .resume-entry p { margin: 0 0 .45rem; }
+        .resume-entry ul { margin: .45rem 0 0; padding-left: 1.2rem; }
+        .resume-entry li { margin: .25rem 0; }
+        .resume-sidebar { position: sticky; top: 1.25rem; padding: 1.2rem; border: 1px solid var(--resume-line); border-radius: 12px; background: #f7f8f3; }
+        .resume-sidebar h2 { margin: 0 0 .6rem; color: var(--resume-ink); font: 700 1rem/1.3 "Open Sans", sans-serif; }
+        .resume-sidebar + .resume-sidebar { margin-top: 1rem; }
+        .resume-sidebar ul { margin: 0; padding: 0; list-style: none; }
+        .resume-sidebar li + li { margin-top: .45rem; }
+        .resume-sidebar a { color: var(--resume-green); text-decoration: none; }
+        .resume-sidebar a:hover, .resume-sidebar a:focus-visible { text-decoration: underline; }
+        .skill-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+        .skill-list li { padding: .45rem .7rem; border: 1px solid var(--resume-line); border-radius: 999px; background: #f7f8f3; color: #365747; font-size: .88rem; }
+        .resume-print-note { color: var(--resume-muted); font-size: .84rem; }
+        @media (max-width: 767px) {
+            .resume-layout { grid-template-columns: 1fr; }
+            .resume-sidebar { position: static; }
+            .resume-sidebar:first-child { order: -1; }
+        }
+        @media print {
+            #mainNav, .resume-sidebar[aria-label="Résumé sections"], .resume-actions, footer { display: none !important; }
+            body, .resume-content { padding: 0 !important; color: #000; background: #fff; }
+            .resume-masthead { min-height: 0; padding: 0; background: none !important; color: #000; }
+            .resume-masthead .page-heading { padding: .5rem 0; text-align: left; }
+            .resume-masthead .page-heading h1, .resume-masthead .page-heading .subheading { color: #000 !important; text-shadow: none; }
+            .resume-layout { display: block; }
+            .resume-section { break-inside: avoid; margin-bottom: 1rem; }
+            .resume-section h2 { font-size: 1.2rem; }
+            .resume-entry { margin-bottom: .6rem; padding-bottom: .55rem; }
+            .resume-sidebar { position: static; margin-top: 1rem; padding: .5rem 0; border: 0; background: #fff; }
+            a { color: #000 !important; text-decoration: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">Anna Vanderwalker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                Menu <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto py-4 py-lg-0">
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="resume.html" aria-current="page">Resume</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3 py-3 py-lg-4" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <header class="masthead resume-masthead">
+        <div class="container position-relative px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5">
+                <div class="col-12">
+                    <div class="page-heading">
+                        <h1>Anna's Resume</h1>
+                        <div class="resume-heading-details">
+                            <span class="subheading">Anna Vanderwalker · Guest experience · Service · Leadership</span>
+                            <div class="resume-actions">
+                                <a class="btn btn-primary" href="mailto:alvandy744@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email Anna</a>
+                                <button class="btn btn-outline-light" type="button" onclick="window.print()"><i class="fas fa-print" aria-hidden="true"></i> Print résumé</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="resume-content">
+        <div class="container px-4 px-lg-5">
+            <div class="resume-layout">
+                <div>
+                    <section class="resume-section" id="education" aria-labelledby="education-heading">
+                        <h2 id="education-heading">Education</h2>
+                        <article class="resume-entry">
+                            <h3>Brigham Young University</h3>
+                            <p class="resume-meta">Expected graduation: December 2028</p>
+                        </article>
+                        <article class="resume-entry">
+                            <h3>Williams Field High School</h3>
+                            <p class="resume-meta">Graduated 2023</p>
+                            <ul>
+                                <li>Graduated with honors</li>
+                                <li>Honor Roll recipient</li>
+                            </ul>
+                        </article>
+                    </section>
+
+                    <section class="resume-section" id="experience" aria-labelledby="experience-heading">
+                        <h2 id="experience-heading">Experience</h2>
+                        <article class="resume-entry">
+                            <h3>Premium Experience Intern · BYU Football Concessions</h3>
+                            <p class="resume-meta">August 2026 – November 2026</p>
+                            <ul>
+                                <li>Supported the game-day guest experience in BYU Football's premium lounge.</li>
+                                <li>Maintained a clean, welcoming environment and provided attentive service to guests.</li>
+                            </ul>
+                        </article>
+                        <article class="resume-entry">
+                            <h3>Youth Leadership &amp; Mentorship</h3>
+                            <ul>
+                                <li>Led and mentored youth, helping strengthen their faith and testimony of Jesus Christ.</li>
+                                <li>Developed interpersonal and professional leadership skills in a high-energy, gospel-centered environment.</li>
+                            </ul>
+                        </article>
+                        <article class="resume-entry">
+                            <h3>Administrative, Marketing &amp; Client Support</h3>
+                            <ul>
+                                <li>Managed front-desk responsibilities, client communication, scheduling, and general office tasks.</li>
+                                <li>Used Google Sheets and other office applications to organize information and support daily operations.</li>
+                                <li>Integrated marketing and lead-generation campaigns and supported office organization.</li>
+                            </ul>
+                        </article>
+                        <article class="resume-entry">
+                            <h3>Instruction, Food Service &amp; Event Support</h3>
+                            <ul>
+                                <li>Taught children foundational gymnastics skills in a fun, safe environment, fostering teamwork and confidence.</li>
+                                <li>Provided customer service, resolved order concerns, and maintained a clean, health-compliant workspace.</li>
+                                <li>Fulfilled custom donut orders in a fast-paced setting, processed transactions, and balanced the cash register.</li>
+                                <li>Set up and broke down large wedding events and guided guests with professionalism.</li>
+                            </ul>
+                        </article>
+                    </section>
+
+                    <section class="resume-section" id="service" aria-labelledby="service-heading">
+                        <h2 id="service-heading">Volunteer Experience</h2>
+                        <article class="resume-entry">
+                            <h3>Volunteer Service Abroad</h3>
+                            <ul>
+                                <li>Coordinated daily activities and led peer training.</li>
+                                <li>Built community relationships through public speaking and outreach.</li>
+                                <li>Strengthened cross-cultural communication while serving abroad.</li>
+                            </ul>
+                        </article>
+                    </section>
+
+                    <section class="resume-section" id="skills" aria-labelledby="skills-heading">
+                        <h2 id="skills-heading">Skills</h2>
+                        <ul class="skill-list">
+                            <li>Customer service &amp; client relations</li>
+                            <li>Leadership &amp; team collaboration</li>
+                            <li>Training &amp; communication</li>
+                            <li>Google Sheets &amp; office applications</li>
+                            <li>Scheduling &amp; administrative support</li>
+                            <li>Reliable, adaptable &amp; fast learner</li>
+                        </ul>
+                    </section>
+                </div>
+                <aside>
+                    <nav class="resume-sidebar" aria-label="Résumé sections">
+                        <h2>On this page</h2>
+                        <ul>
+                            <li><a href="#education">Education</a></li>
+                            <li><a href="#experience">Experience</a></li>
+                            <li><a href="#service">Volunteer experience</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                        </ul>
+                    </nav>
+                    <section class="resume-sidebar" aria-labelledby="contact-heading">
+                        <h2 id="contact-heading">Contact</h2>
+                        <ul>
+                            <li><a href="tel:+14804339283">(480) 433-9283</a></li>
+                            <li><a href="mailto:alvandy744@gmail.com">alvandy744@gmail.com</a></li>
+                        </ul>
+                    </section>
+                    <p class="resume-print-note mt-3">This résumé is an HTML page. Use “Print résumé” to print or save a paper copy.</p>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <footer class="border-top">
+        <div class="container px-4 px-lg-5 py-4">
+            <p class="small text-center text-muted mb-0">Anna Vanderwalker · Resume</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

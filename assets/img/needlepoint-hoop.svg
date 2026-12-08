@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" role="img" aria-labelledby="title description">
+  <title id="title">Needlepoint flower in an embroidery hoop</title>
+  <desc id="description">A colorful stitched flower framed by a warm wooden hoop, with a needle and thread.</desc>
+  <defs>
+    <pattern id="canvas" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6h12M6 0v12" stroke="#e9d8c8" stroke-width=".7" opacity=".8"/>
+    </pattern>
+    <linearGradient id="wood" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d89e68"/>
+      <stop offset="1" stop-color="#a86649"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="440" rx="34" fill="#f7e9df"/>
+  <circle cx="238" cy="218" r="165" fill="url(#wood)"/>
+  <circle cx="238" cy="218" r="145" fill="#fff5e9"/>
+  <circle cx="238" cy="218" r="135" fill="url(#canvas)"/>
+  <g stroke="#806047" stroke-width="5" stroke-linecap="round">
+    <path d="M207 52h62"/>
+    <path d="M222 52V38h32v14"/>
+    <path d="M207 59h62"/>
+  </g>
+  <g transform="translate(238 218)" stroke="#fff5e9" stroke-width="4">
+    <path d="M0-67c22-3 33-27 21-45-24-4-39 16-21 45Z" fill="#df7180"/>
+    <path d="M0-67c-22-3-33-27-21-45 24-4 39 16 21 45Z" fill="#f19b8e"/>
+    <path d="M67 0c3-22 27-33 45-21 4 24-16 39-45 21Z" fill="#df7180"/>
+    <path d="M67 0c3 22 27 33 45 21 4-24-16-39-45-21Z" fill="#f19b8e"/>
+    <path d="M0 67c22 3 33 27 21 45-24 4-39-16-21-45Z" fill="#df7180"/>
+    <path d="M0 67c-22 3-33 27-21 45-24 4-39-16-21-45Z" fill="#f19b8e"/>
+    <path d="M-67 0c-3-22-27-33-45-21-4 24 16 39 45 21Z" fill="#df7180"/>
+    <path d="M-67 0c-3 22-27 33-45 21-4-24 16-39 45-21Z" fill="#f19b8e"/>
+    <circle r="31" fill="#e7b650"/>
+    <circle r="14" fill="#f4d57d"/>
+  </g>
+  <g fill="none" stroke="#63866a" stroke-linecap="round" stroke-width="8">
+    <path d="M238 250c0 47-24 66-56 79"/>
+    <path d="M224 294c-16-14-31-16-43-13"/>
+    <path d="M238 280c18-14 35-16 50-12"/>
+  </g>
+  <g fill="#82a579">
+    <path d="M182 328c-4-22-19-30-37-27 4 20 17 30 37 27Z"/>
+    <path d="M275 274c9-19 25-23 42-15-9 19-24 24-42 15Z"/>
+  </g>
+  <path d="M370 105c28 17 40 37 40 62" fill="none" stroke="#b85169" stroke-linecap="round" stroke-width="4"/>
+  <path d="m402 173 10 5 2-12" fill="none" stroke="#b85169" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <g transform="rotate(35 373 337)">
+    <rect x="365" y="286" width="16" height="104" rx="8" fill="#b9c9c4"/>
+    <path d="M373 279c-14 18-14 29 0 40 14-11 14-22 0-40Z" fill="#e8e4d8"/>
+    <path d="M373 390v19" stroke="#8c9c97" stroke-linecap="round" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5eee7">
+    <meta name="description" content="A small, colorful field note about Anna's needlepoint hobby.">
+    <title>Stitch Notes — Anna's Needlepoint Notebook</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="wordmark" href="fromscratch.html">Stitch Notes<span aria-hidden="true"> ✿</span></a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Anna</a>
+                <a href="resume.html">Résumé</a>
+                <a href="contact.html">Contact</a>
+                <a href="webapp.html">Play Word Garden</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-copy">
+                    <p class="eyebrow">A hobby in color and thread</p>
+                    <h1 id="page-title">One stitch at a time.</h1>
+                    <p class="hero-intro">Needlepoint is my happy place: a bit of color, a canvas, and the pleasure of watching a pattern come to life.</p>
+                    <a class="button-link" href="#my-process">Explore my stitch notes <span aria-hidden="true">↓</span></a>
+                </div>
+                <figure class="hero-art">
+                    <img src="assets/img/needlepoint-hoop.svg" alt="Original illustration of a needlepoint hoop with a bright flower pattern.">
+                    <figcaption>A little color goes a long way.</figcaption>
+                </figure>
+            </section>
+
+            <section class="intro-grid" aria-label="Why needlepoint">
+                <div class="note-card">
+                    <span class="card-number">01 / SLOW DOWN</span>
+                    <h2>Small stitches, quiet focus</h2>
+                    <p>Needlepoint turns a big design into a series of tiny, satisfying decisions. It is creative time that feels calm and hands-on.</p>
+                </div>
+                <div class="note-card note-card-accent">
+                    <span class="card-number">02 / PLAY WITH COLOR</span>
+                    <h2>A palette with personality</h2>
+                    <p>Bright florals, playful shapes, and unexpected color combinations make every canvas feel like its own little world.</p>
+                </div>
+                <div class="note-card">
+                    <span class="card-number">03 / MAKE IT YOURS</span>
+                    <h2>Progress you can hold</h2>
+                    <p>Each finished section is a small reminder that patience adds up, one thread at a time.</p>
+                </div>
+            </section>
+
+            <section class="content-panel process-panel" id="my-process" aria-labelledby="process-title">
+                <div class="section-heading">
+                    <p class="eyebrow">My tiny ritual</p>
+                    <h2 id="process-title">From blank canvas to finished piece</h2>
+                </div>
+                <ol class="process-list">
+                    <li>
+                        <strong>Choose a design and gather supplies.</strong>
+                        <ul>
+                            <li>Pick a canvas with a pattern that makes me smile.</li>
+                            <li>Choose a small palette of yarn or embroidery thread.</li>
+                            <li>Set out a tapestry needle, scissors, and a hoop or frame.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Find a comfortable rhythm.</strong> Start with a simple stitch and work one small area at a time.</li>
+                    <li><strong>Celebrate the details.</strong> Change colors, fill the pattern, and enjoy seeing the design take shape.</li>
+                </ol>
+            </section>
+
+            <section class="media-grid" aria-label="Needlepoint learning and data">
+                <div class="content-panel media-panel" id="watch">
+                    <div class="section-heading">
+                        <p class="eyebrow">A good place to start</p>
+                        <h2>Learn the basics</h2>
+                        <p>A beginner-friendly introduction from Needlepoint.Com.</p>
+                    </div>
+                    <div class="embed-frame video-frame" id="video-player">
+                        <button class="video-poster" id="load-video" type="button" aria-label="Play the five-minute needlepoint tutorial">
+                            <img src="assets/img/needlepoint-hoop.svg" alt="">
+                            <span class="play-icon" aria-hidden="true">▶</span>
+                            <span class="poster-label">Play the 5-minute beginner tutorial</span>
+                        </button>
+                    </div>
+                    <p class="source-note">Video: <a href="https://www.youtube.com/watch?v=sYFwQn7AdSo">Learn How to Needlepoint in FIVE Minutes</a>.</p>
+                </div>
+
+                <div class="content-panel data-panel" id="chart">
+                    <div class="section-heading">
+                        <p class="eyebrow">A pattern break</p>
+                        <h2>Patterns in the wider world</h2>
+                        <p>Needlepoint is all about noticing patterns. Explore this live Tableau chart for a different kind of pattern: global storm data.</p>
+                    </div>
+                    <div class="tableau-frame">
+                        <iframe
+                            src="https://public.tableau.com/views/RegionalSampleWorkbook/Storms?:showVizHome=no&amp;:embed=true"
+                            title="Interactive Tableau visualization of storm data"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="source-note">Interactive visualization hosted by Tableau Public.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Made with patience, color, and a little bit of thread.</p>
+            <a href="index.html">Return to Anna's main site <span aria-hidden="true">↗</span></a>
+        </footer>
+    </div>
+    <script>
+        document.getElementById("load-video").addEventListener("click", () => {
+            const player = document.createElement("iframe");
+            player.src = "https://www.youtube-nocookie.com/embed/sYFwQn7AdSo?autoplay=1&rel=0";
+            player.title = "Learn How to Needlepoint in Five Minutes — Needlepoint.Com";
+            player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+            player.allowFullscreen = true;
+            player.referrerPolicy = "strict-origin-when-cross-origin";
+            document.getElementById("video-player").replaceChildren(player);
+        });
+    </script>
+</body>
+</html>

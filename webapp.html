@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3e9">
+    <title>Word Garden — Daily Word Puzzle</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --paper: #f5f3e9;
+            --card: #fffdf6;
+            --ink: #193b32;
+            --muted: #68786c;
+            --line: #d7dfd2;
+            --leaf: #2f7559;
+            --correct: #3d815e;
+            --present: #c49335;
+            --absent: #6b7770;
+            --tile-size: 3.35rem;
+        }
+        * { box-sizing: border-box; }
+        body {
+            min-height: 100vh; margin: 0; padding: 1.25rem 1rem 2rem;
+            background: var(--paper); color: var(--ink);
+            font: 16px/1.5 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+        }
+        a { color: inherit; }
+        .shell { width: min(100%, 620px); margin: 0 auto; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; padding: .2rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+        .back-link { color: var(--muted); font-size: .9rem; text-decoration: none; }
+        .back-link:hover { color: var(--leaf); text-decoration: underline; }
+        .date-label { color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+        header { padding: 1.45rem 0 1rem; text-align: center; }
+        .brand-mark { display: inline-grid; width: 2rem; height: 2rem; margin-bottom: .35rem; place-items: center; border-radius: 50%; background: #e2ecdc; color: var(--leaf); font-size: 1.25rem; }
+        h1 { margin: 0; font: 700 clamp(2rem, 8vw, 2.7rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+        .subtitle { margin: .55rem 0 0; color: var(--muted); font-size: .94rem; }
+        .game-card { padding: 1.25rem 1rem 1.4rem; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 14px 40px #193b320a; }
+        .game-note { margin: 0 0 1.1rem; color: var(--muted); text-align: center; font-size: .82rem; }
+        .board { display: grid; grid-template-rows: repeat(6, var(--tile-size)); gap: .42rem; justify-content: center; }
+        .row { display: grid; grid-template-columns: repeat(5, var(--tile-size)); gap: .42rem; }
+        .tile {
+            display: grid; place-items: center; border: 2px solid #d5ddd2; border-radius: 8px;
+            color: var(--ink); font-size: 1.45rem; font-weight: 750; line-height: 1;
+            text-transform: uppercase; transition: background-color .15s, border-color .15s, color .15s;
+        }
+        .tile.filled { border-color: #9cad9d; animation: pop .1s ease-out; }
+        .tile.correct, .key.correct { border-color: var(--correct); background: var(--correct); color: #fff; }
+        .tile.present, .key.present { border-color: var(--present); background: var(--present); color: #fff; }
+        .tile.absent, .key.absent { border-color: var(--absent); background: var(--absent); color: #fff; }
+        .tile.reveal { animation: flip .42s ease both; }
+        .message { min-height: 1.55rem; margin: .7rem 0 .45rem; color: var(--ink); text-align: center; font-size: .88rem; font-weight: 650; }
+        .keyboard { display: grid; gap: .42rem; margin: 0 auto; max-width: 500px; }
+        .key-row { display: flex; justify-content: center; gap: .34rem; }
+        .key {
+            min-width: 0; height: 2.8rem; flex: 1; padding: 0 .25rem;
+            border: 0; border-radius: 7px; background: #e4e9df; color: var(--ink);
+            font: 700 .88rem/1 "Avenir Next", Avenir, "Segoe UI", sans-serif;
+            cursor: pointer; touch-action: manipulation;
+        }
+        .key.wide { flex: 1.55; font-size: .7rem; }
+        .key:hover:not(:disabled) { filter: brightness(.95); }
+        .key:focus-visible, .action:focus-visible, .back-link:focus-visible { outline: 3px solid #79a58a; outline-offset: 2px; }
+        .key:disabled { cursor: default; }
+        .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: .55rem 1.1rem; margin: 1.05rem 0 0; color: var(--muted); font-size: .75rem; }
+        .legend span { display: inline-flex; align-items: center; gap: .35rem; }
+        .dot { width: .68rem; height: .68rem; border-radius: 3px; }
+        .dot.correct { background: var(--correct); }
+        .dot.present { background: var(--present); }
+        .dot.absent { background: var(--absent); }
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1rem 0 0; padding: .95rem .3rem; border-top: 1px solid var(--line); text-align: center; }
+        .stat strong, .stat span { display: block; }
+        .stat strong { font: 700 1.45rem/1.15 Georgia, "Times New Roman", serif; }
+        .stat span { margin-top: .2rem; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+        .actions { display: flex; justify-content: center; gap: .65rem; margin-top: .25rem; }
+        .action { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--leaf); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+        .action:hover { border-color: var(--leaf); background: #edf2e8; }
+        .footer-note { margin: 1.2rem 0 0; color: var(--muted); text-align: center; font-size: .75rem; }
+        @keyframes pop { 50% { transform: scale(1.08); } }
+        @keyframes flip { 0% { transform: rotateX(0); } 50% { transform: rotateX(90deg); } 100% { transform: rotateX(0); } }
+        @media (max-width: 390px) {
+            :root { --tile-size: min(15vw, 3.2rem); }
+            body { padding-inline: .65rem; }
+            .game-card { padding-inline: .55rem; }
+            .key-row { gap: .23rem; }
+            .key { height: 2.55rem; font-size: .78rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell">
+        <nav class="topbar" aria-label="Page navigation">
+            <a class="back-link" href="fromscratch.html">← Scratchpad</a>
+            <span class="date-label" id="date-label"></span>
+        </nav>
+        <header>
+            <span class="brand-mark" aria-hidden="true">✳</span>
+            <h1>Word Garden</h1>
+            <p class="subtitle">A little word puzzle to help your day take root.</p>
+        </header>
+        <section class="game-card" aria-label="Daily word puzzle">
+            <p class="game-note">Find today's five-letter word in six guesses.</p>
+            <div class="board" id="board" role="grid" aria-label="Six rows of five letter tiles"></div>
+            <p class="message" id="message" role="status" aria-live="polite"></p>
+            <div class="keyboard" id="keyboard" aria-label="On-screen keyboard"></div>
+            <div class="legend" aria-label="Letter feedback">
+                <span><i class="dot correct"></i> Right spot</span>
+                <span><i class="dot present"></i> In the word</span>
+                <span><i class="dot absent"></i> Not in the word</span>
+            </div>
+            <div class="stats" aria-label="Your garden stats">
+                <div class="stat"><strong id="played">0</strong><span>Played</span></div>
+                <div class="stat"><strong id="win-rate">0%</strong><span>Win rate</span></div>
+                <div class="stat"><strong id="streak">0</strong><span>Day streak</span></div>
+            </div>
+            <div class="actions">
+                <button class="action" id="share-button" type="button">Share result</button>
+            </div>
+        </section>
+        <p class="footer-note">New puzzle every day · Your progress stays on this device</p>
+    </main>
+    <script>
+        (() => {
+            "use strict";
+
+            const ANSWERS = [
+                "bloom", "grace", "plant", "fresh", "sunny", "olive", "flour", "dream",
+                "green", "pearl", "stone", "brave", "smile", "heart", "light", "music",
+                "river", "cloud", "robin", "honey", "peace", "flame", "berry", "field",
+                "earth", "cider", "grass", "lemon", "maple", "ocean", "petal", "quiet",
+                "shine", "spice", "toast", "wheat", "world", "charm", "dance", "fruit",
+                "hills", "lucky", "merry", "north", "place", "sugar", "water", "windy"
+            ];
+            const EXTRA_GUESSES = (
+                "about above actor acute admit adopt adult after again agent agree ahead alarm album alert alien alive allow alone along alter among anger angle angry apart apple apply arena argue arise armed armor array aside asset audio avoid award aware badly baker basic beach began begin being below bench birth black blade blame blank blast bleak blend blind block blood board boost booth bound brain brand bread break brick brief bring broad broke brown brush build bunch buyer cable carry catch cause chain chair chart chase cheap check chest chief child china civil claim class clean clear clerk click climb clock close coach coast could count court cover craft crash crazy cream crime crisp cross crowd crown curve cycle daily dairy dealt death debit delay delta demon dense depot depth devil diary dirty doubt dozen draft drama dream dress drink drive drove dying eager early earth eight elect elite empty enemy enjoy enter entry equal error event every exact exist extra faith false fault favor feast fence fiber field fifth fifty fight final first fixed flame flash fleet floor fluid focus force forty found frame frank fraud fresh front fruit fully funny giant given glass globe going grace grade grain grand grant grass great green greet group grown guard guess guest guide guilt habit happy hardy heart heavy hello hence hobby honey horse hotel house human humor ideal image index inner input issue ivory joint judge juice known label large later laugh layer learn lease least leave legal level light limit links liter lives local logic loose lucky lunar lunch lying magic major maker march match maybe mayor meant medal media metal might minor minus model money month moral motor mount mouse mouth movie music needs never newly night noise north noted novel nurse occur ocean offer often order other ought owner paint panel panic paper party peace phase phone photo piece pilot pitch place plain plane plant plate point pound power press price pride prime print prior prize proof proud prove queen quick quiet quite radio raise range rapid ratio reach react ready realm reply right rival river robin rocky rough round route royal ruler sadly salad sauce scale scene scope score sense serve seven shade shall shape share sharp sheet shelf shell shine shirt shock shore short shown sight since sixth sixty sized skill sleep slice slide small smart smile smoke solid solve sorry sound south space spare speak speed spend spent spice spicy spill stand start state steam steel steep steps stick still stock stone store storm story strip sugar suite super sweet table taken taste teach teeth terms thank their theme there these thick thing think third those three threw throw tight tired title today topic total touch tough tower track trade train treat trend trial tribe trick tried truly trust truth twice under union unity until upper urban usage usual value video virus visit vital voice waste watch water wheel where which while white whole whose woman women world worry worse worst worth would write wrong wrote yearn yeast youth zebra"
+            ).trim().split(/\s+/);
+            const VALID_WORDS = new Set([...ANSWERS, ...EXTRA_GUESSES]);
+            const STORAGE_KEY = "word-garden-state-v1";
+            const DAY_MS = 86400000;
+            const today = new Date();
+            const dateKey = `${today.getUTCFullYear()}-${String(today.getUTCMonth() + 1).padStart(2, "0")}-${String(today.getUTCDate()).padStart(2, "0")}`;
+            const dayNumber = Math.floor(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) / DAY_MS);
+            const answer = ANSWERS[((dayNumber % ANSWERS.length) + ANSWERS.length) % ANSWERS.length];
+            const board = document.getElementById("board");
+            const keyboard = document.getElementById("keyboard");
+            const message = document.getElementById("message");
+            const keyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+            let current = "";
+            let guesses = [];
+            let finished = false;
+            let stats = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"played":0,"wins":0,"streak":0,"best":0,"lastPlayed":""}');
+            const saved = JSON.parse(localStorage.getItem(`word-garden-${dateKey}`) || "null");
+
+            document.getElementById("date-label").textContent = today.toLocaleDateString(undefined, {
+                weekday: "long", month: "long", day: "numeric", timeZone: "UTC"
+            });
+
+            for (let rowIndex = 0; rowIndex < 6; rowIndex++) {
+                const row = document.createElement("div");
+                row.className = "row";
+                row.setAttribute("role", "row");
+                for (let column = 0; column < 5; column++) {
+                    const tile = document.createElement("div");
+                    tile.className = "tile";
+                    tile.setAttribute("role", "gridcell");
+                    tile.setAttribute("aria-label", `Row ${rowIndex + 1}, letter ${column + 1}`);
+                    row.append(tile);
+                }
+                board.append(row);
+            }
+
+            keyRows.forEach((letters, rowIndex) => {
+                const row = document.createElement("div");
+                row.className = "key-row";
+                if (rowIndex === 2) row.append(makeKey("Enter", "wide"));
+                for (const letter of letters) row.append(makeKey(letter));
+                if (rowIndex === 2) row.append(makeKey("Backspace", "wide", "⌫"));
+                keyboard.append(row);
+            });
+
+            function makeKey(value, extraClass = "", label = value) {
+                const key = document.createElement("button");
+                key.className = `key ${extraClass}`.trim();
+                key.type = "button";
+                key.dataset.key = value;
+                key.textContent = label;
+                key.setAttribute("aria-label", value === "Backspace" ? "Delete letter" : value);
+                key.addEventListener("click", () => handleKey(value));
+                return key;
+            }
+
+            function scoreGuess(guess) {
+                const result = Array(5).fill("absent");
+                const remaining = answer.split("");
+                for (let i = 0; i < 5; i++) {
+                    if (guess[i] === answer[i]) {
+                        result[i] = "correct";
+                        remaining[i] = null;
+                    }
+                }
+                for (let i = 0; i < 5; i++) {
+                    if (result[i] === "correct") continue;
+                    const match = remaining.indexOf(guess[i]);
+                    if (match !== -1) {
+                        result[i] = "present";
+                        remaining[match] = null;
+                    }
+                }
+                return result;
+            }
+
+            function paintKeyboard() {
+                const priority = { absent: 1, present: 2, correct: 3 };
+                const seen = {};
+                guesses.forEach(guess => {
+                    const score = scoreGuess(guess);
+                    [...guess].forEach((letter, index) => {
+                        const state = score[index];
+                        if (!seen[letter] || priority[state] > priority[seen[letter]]) seen[letter] = state;
+                    });
+                });
+                keyboard.querySelectorAll(".key").forEach(key => {
+                    const state = seen[key.dataset.key];
+                    key.classList.remove("correct", "present", "absent");
+                    if (state) key.classList.add(state);
+                    key.disabled = finished;
+                });
+            }
+
+            function paintBoard(revealRow = -1) {
+                const rows = board.querySelectorAll(".row");
+                rows.forEach((row, rowIndex) => {
+                    const word = guesses[rowIndex] || (rowIndex === guesses.length ? current : "");
+                    const tiles = row.querySelectorAll(".tile");
+                    tiles.forEach((tile, column) => {
+                        tile.textContent = word[column] || "";
+                        tile.className = "tile";
+                        if (word[column]) tile.classList.add("filled");
+                        if (guesses[rowIndex]) {
+                            const state = scoreGuess(guesses[rowIndex])[column];
+                            tile.classList.add(state);
+                            if (rowIndex === revealRow) {
+                                tile.classList.add("reveal");
+                                tile.style.animationDelay = `${column * 120}ms`;
+                            } else {
+                                tile.style.animationDelay = "";
+                            }
+                            tile.setAttribute("aria-label", `Row ${rowIndex + 1}, letter ${column + 1}: ${word[column]}, ${state}`);
+                        } else {
+                            tile.style.animationDelay = "";
+                            tile.setAttribute("aria-label", `Row ${rowIndex + 1}, letter ${column + 1}: ${word[column] || "empty"}`);
+                        }
+                    });
+                });
+                paintKeyboard();
+            }
+
+            function updateStats() {
+                document.getElementById("played").textContent = stats.played;
+                document.getElementById("win-rate").textContent = `${stats.played ? Math.round(stats.wins / stats.played * 100) : 0}%`;
+                document.getElementById("streak").textContent = stats.streak;
+            }
+
+            function saveGame() {
+                localStorage.setItem(`word-garden-${dateKey}`, JSON.stringify({ guesses, finished }));
+            }
+
+            function finish(won) {
+                finished = true;
+                const alreadyCounted = saved && saved.finished;
+                if (!alreadyCounted) {
+                    stats.played += 1;
+                    if (won) {
+                        stats.wins += 1;
+                        const yesterday = new Date(dayNumber * DAY_MS - DAY_MS).toISOString().slice(0, 10);
+                        stats.streak = stats.lastPlayed === yesterday ? stats.streak + 1 : 1;
+                        stats.best = Math.max(stats.best, stats.streak);
+                    } else {
+                        stats.streak = 0;
+                    }
+                    stats.lastPlayed = dateKey;
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+                }
+                message.textContent = won ? "Lovely! You found the word." : `The word was ${answer.toUpperCase()}. A new one blooms tomorrow.`;
+                saveGame();
+                paintBoard();
+                updateStats();
+            }
+
+            function submitGuess() {
+                if (current.length !== 5) {
+                    message.textContent = "Your guess needs five letters.";
+                    return;
+                }
+                if (!VALID_WORDS.has(current)) {
+                    message.textContent = "That word isn't in today's garden. Try another.";
+                    return;
+                }
+                guesses.push(current);
+                const won = current === answer;
+                current = "";
+                if (won || guesses.length === 6) {
+                    finish(won);
+                } else {
+                    message.textContent = "";
+                    saveGame();
+                    paintBoard(guesses.length - 1);
+                }
+            }
+
+            function handleKey(key) {
+                if (finished) return;
+                if (key === "Enter") {
+                    submitGuess();
+                } else if (key === "Backspace") {
+                    current = current.slice(0, -1);
+                    message.textContent = "";
+                    paintBoard();
+                } else if (/^[a-z]$/i.test(key) && current.length < 5) {
+                    current += key.toLowerCase();
+                    message.textContent = "";
+                    paintBoard();
+                }
+            }
+
+            document.addEventListener("keydown", event => {
+                if (event.metaKey || event.ctrlKey || event.altKey) return;
+                if (event.key === "Backspace" || event.key === "Enter" || /^[a-z]$/i.test(event.key)) {
+                    event.preventDefault();
+                    handleKey(event.key);
+                }
+            });
+
+            document.getElementById("share-button").addEventListener("click", async event => {
+                const score = guesses.map(guess =>
+                    scoreGuess(guess).map(state => state === "correct" ? "🟩" : state === "present" ? "🟨" : "⬜").join("")
+                ).join("\n");
+                const attempts = finished ? (guesses[guesses.length - 1] === answer ? guesses.length : "X") : "—";
+                const result = `Word Garden ${dateKey} ${attempts}/6\n${score || "A fresh board is waiting."}`;
+                try {
+                    await navigator.clipboard.writeText(result);
+                    message.textContent = "Result copied to clipboard. Happy sharing!";
+                } catch (error) {
+                    message.textContent = "Clipboard access isn't available here. You can still share your garden another way.";
+                }
+                event.currentTarget.blur();
+            });
+
+            if (saved) {
+                guesses = saved.guesses || [];
+                finished = Boolean(saved.finished);
+                if (finished) {
+                    message.textContent = guesses[guesses.length - 1] === answer
+                        ? "Lovely! You found the word."
+                        : `The word was ${answer.toUpperCase()}. A new one blooms tomorrow.`;
+                }
+            }
+            updateStats();
+            paintBoard();
+        })();
+    </script>
+</body>
+</html>
